@@ -1,11 +1,8 @@
 name: Build iOS
 
 on:
-  # 手动触发
   workflow_dispatch:
-  # 推送到 main 分支时自动触发
   push:
-    branches: [ main ]
     paths:
       - 'projects/EsptouchSdkIOS/**'
 
@@ -17,6 +14,17 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      - name: List repository structure
+        run: |
+          echo "=== Root files ==="
+          ls -la
+          echo ""
+          echo "=== projects directory ==="
+          ls -la projects/ 2>/dev/null || echo "projects/ not found"
+          echo ""
+          echo "=== EsptouchSdkIOS directory ==="
+          ls -la projects/EsptouchSdkIOS/ 2>/dev/null || echo "projects/EsptouchSdkIOS/ not found"
 
       - name: Install XcodeGen
         run: brew install xcodegen
@@ -69,7 +77,6 @@ jobs:
             cp -R "$APP_PATH" build-output/
           fi
 
-          # 列出构建产物
           echo "=== Build Output ==="
           ls -la build-output/
 
